@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Power House - Fitness Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .service { 
+            position: relative; 
+            transition: transform .14s ease, box-shadow .14s ease; 
+        }
+        .service:hover { 
+            transform: translateY(-4px); 
+        }
+        .selected-badge { 
+            position: absolute; 
+            top: 0.6rem; 
+            right: 0.6rem; 
+        }
+        .ring-anim { 
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08), 0 6px 18px rgba(16, 24, 40, 0.06); 
+            border-color: rgba(37, 99, 235, 0.18); 
+        }
+        .click-hint { 
+            font-size: 12px; 
+            color: #6b7280; 
+        }
+        .service-image {
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        @media (max-width: 768px) {
+            .sticky-panel {
+                position: relative !important;
+                top: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-blue-50 text-gray-900 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-blue-700">Gym Power House</h1>
+                    <div class="text-xs text-gray-500">Strength • Health • Results</div>
+                </div>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm text-gray-600">
+                <a href="#services" class="hover:text-blue-600">Services</a>
+                <a href="#about" class="hover:text-blue-600">About</a>
+                <a href="#gallery" class="hover:text-blue-600">Gallery</a>
+                <a href="#contact" class="hover:text-blue-600">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-bg py-16 text-center text-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Transform Your Body — Transform Your Life</h2>
+            <p class="text-gray-200">Select training options, pick a date/time, and send your request via WhatsApp or Email with one click.</p>
+        </div>
+    </section>
+
+    <!-- Services + Request Panel -->
+    <main class="max-w-6xl mx-auto gap-8 px-4 md:px-0 -mt-8 grid md:grid-cols-3">
+        <!-- Left: services -->
+        <section class="md:col-span-2 space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">Our Training Programs</h3>
+                        <div class="text-xs text-gray-500">Click to select — selected programs will be added to your request.</div>
+                    </div>
+                    <div class="text-sm click-hint">Click card to select • Use Read More for details</div>
+                </div>
+                
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <!-- SERVICE: Personal Training -->
+                    <article class="service bg-white p-4 rounded-xl border border-transparent" data-service="Personal Training" data-price="60" tabindex="0">
+                        <div class="h-36 flex items-center justify-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="Male Personal Training" class="service-image">
+                        </div>
+                        <h4 class="font-semibold text-lg">Personal Training <span class="text-sm text-gray-500"> — $60/session</span></h4>
+                        <p class="text-sm text-gray-600 mt-1">One-on-one customized workout sessions.</p>
+                        <div class="read-more text-sm text-gray-600 mt-2" style="display:none">Work with certified trainers to achieve your specific fitness goals with personalized attention.</div>
+                        <button class="toggleReadMore text-blue-600 text-sm underline mt-3">Read More</button>
+                    </article>
+
+                    <!-- SERVICE: Group Classes -->
+                    <article class="service bg-white p-4 rounded-xl border border-transparent" data-service="Group Fitness Classes" data-price="20" tabindex="0">
+                        <div class="h-36 flex items-center justify-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1631&q=80" alt="Male Group Classes" class="service-image">
+                        </div>
+                        <h4 class="font-semibold text-lg">Group Fitness Classes <span class="text-sm text-gray-500"> — $20/class</span></h4>
+                        <p class="text-sm text-gray-600 mt-1">Yoga, HIIT, Spin, and more.</p>
+                        <div class="read-more text-sm text-gray-600 mt-2" style="display:none">Join our energetic group classes with expert instructors and motivating atmosphere.</div>
+                        <button class="toggleReadMore text-blue-600 text-sm underline mt-3">Read More</button>
+                    </article>
+
+                    <!-- SERVICE: Nutrition Planning -->
+                    <article class="service bg-white p-4 rounded-xl border border-transparent" data-service="Nutrition Planning" data-price="75" tabindex="0">
+                        <div class="h-36 flex items-center justify-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1160&q=80" alt="Male Nutrition Planning" class="service-image">
+                        </div>
+                        <h4 class="font-semibold text-lg">Nutrition Planning <span class="text-sm text-gray-500"> — $75</span></h4>
+                        <p class="text-sm text-gray-600 mt-1">Custom meal plans for your goals.</p>
+                        <div class="read-more text-sm text-gray-600 mt-2" style="display:none">Get a personalized nutrition plan tailored to your fitness goals and dietary preferences.</div>
+                        <button class="toggleReadMore text-blue-600 text-sm underline mt-3">Read More</button>
+                    </article>
+
+                    <!-- SERVICE: Body Composition -->
+                    <article class="service bg-white p-4 rounded-xl border border-transparent" data-service="Body Composition Analysis" data-price="40" tabindex="0">
+                        <div class="h-36 flex items-center justify-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Male Body Composition Analysis" class="service-image">
+                        </div>
+                        <h4 class="font-semibold text-lg">Body Composition Analysis <span class="text-sm text-gray-500"> — $40</span></h4>
+                        <p class="text-sm text-gray-600 mt-1">Detailed measurement of your progress.</p>
+                        <div class="read-more text-sm text-gray-600 mt-2" style="display:none">Comprehensive analysis including body fat percentage, muscle mass, and metabolic rate.</div>
+                        <button class="toggleReadMore text-blue-600 text-sm underline mt-3">Read More</button>
+                    </article>
+
+                    <!-- SERVICE: Membership -->
+                    <article class="service bg-white p-4 rounded-xl border border-transparent" data-service="Premium Membership" data-price="100" tabindex="0">
+                        <div class="h-36 flex items-center justify-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Male Premium Membership" class="service-image">
+                        </div>
+                        <h4 class="font-semibold text-lg">Premium Membership <span class="text-sm text-gray-500"> — $100/month</span></h4>
+                        <p class="text-sm text-gray-600 mt-1">Full access to all facilities and classes.</p>
+                        <div class="read-more text-sm text-gray-600 mt-2" style="display:none">Unlimited access to gym facilities, all group classes, and locker room amenities.</div>
+                        <button class="toggleReadMore text-blue-600 text-sm underline mt-3">Read More</button>
+                    </article>
+
+                    <!-- SERVICE: Recovery -->
+                    <article class="service bg-white p-4 rounded-xl border border-transparent" data-service="Recovery & Therapy" data-price="55" tabindex="0">
+                        <div class="h-36 flex items-center justify-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Male Recovery & Therapy" class="service-image">
+                        </div>
+                        <h4 class="font-semibold text-lg">Recovery & Therapy <span class="text-sm text-gray-500"> — $55/session</span></h4>
+                        <p class="text-sm text-gray-600 mt-1">Massage, stretching, and recovery.</p>
+                        <div class="read-more text-sm text-gray-600 mt-2" style="display:none">Specialized recovery sessions including sports massage, foam rolling, and stretching techniques.</div>
+                        <button class="toggleReadMore text-blue-600 text-sm underline mt-3">Read More</button>
+                    </article>
+                </div>
+            </div>
+            
+            <!-- Gallery Section -->
+            <div id="gallery" class="bg-white rounded-2xl p-6 shadow">
+                <h3 class="text-xl font-semibold mb-4">Our Gym Interior</h3>
+                <p class="text-gray-600 mb-4">Take a look at our state-of-the-art facilities and equipment.</p>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1091&q=80" alt="Gym Interior">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Gym Equipment">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Weight Area">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Cardio Area">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1169&q=80" alt="Locker Room">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1169&q=80" alt="Training Area">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Request panel -->
+        <aside class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow sticky-panel" style="position: sticky; top: 6rem;">
+                <h4 class="text-lg font-semibold mb-2">Your Membership Inquiry</h4>
+                <label class="text-xs text-gray-600">Full name</label>
+                <input id="req-name" class="border rounded px-3 py-2 w-full mb-3" placeholder="Your name" />
+
+                <label class="text-xs text-gray-600">Preferred date</label>
+                <input id="req-date" type="date" class="border rounded px-3 py-2 w-full mb-3" />
+
+                <label class="text-xs text-gray-600">Preferred time</label>
+                <input id="req-time" type="time" class="border rounded px-3 py-2 w-full mb-3" />
+
+                <div id="selected-list" class="min-h-[90px] text-sm text-gray-700 mb-3">No services selected.</div>
+                <div id="total-price" class="font-semibold mb-3"></div>
+
+                <div class="space-y-2">
+                    <button id="btn-wa" class="w-full bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 flex items-center justify-center">
+                        <span id="wa-text">Inquire via WhatsApp</span>
+                        <span id="wa-loading" class="loading-spinner ml-2" style="display: none;"></span>
+                    </button>
+                    <button id="btn-email" class="w-full bg-yellow-500 text-white px-3 py-2 rounded-lg hover:bg-yellow-600">Inquire via Email</button>
+                    <a id="btn-call" class="block text-center w-full bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700" href="#" role="button">Call Gym</a>
+                    <div class="flex gap-2">
+                        <button id="btn-copy" class="flex-1 border px-3 py-2 rounded">Copy Message</button>
+                        <button id="btn-clear" class="flex-1 border px-3 py-2 rounded">Clear</button>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 mt-3">Tip: Select services then choose date/time. Update PHONE/EMAIL in script if needed.</p>
+            </div>
+
+            <!-- Contact card with Google Maps button -->
+            <div class="bg-white p-4 rounded-2xl shadow">
+                <div class="text-sm text-gray-600">📍 123 Fitness Street, Sports City</div>
+                <div class="text-sm text-gray-600">📞 +1 (555) 123-4567</div>
+                <div class="text-sm text-gray-600 mt-2">Open: Mon-Fri 5:00-23:00, Sat-Sun 7:00-21:00</div>
+                
+                <!-- Simple Google Maps button -->
+                <a href="https://www.google.com/maps/search/?api=1&query=123+Fitness+Street,Sports+City" 
+                   target="_blank" class="mt-3 w-full bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 text-center block">
+                    Find the Gym on Maps
+                </a>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto mt-10 mb-12 text-center text-sm text-gray-500">© 2023 Gym Power House — Premium Fitness Center</footer>
+
+    <script>
+        /* -----------------------------
+          Configuration: update these
+           ----------------------------- */
+        const PHONE_WHATSAPP = '15551234567'; // wa.me format: country + number (no +)
+        const PHONE_TEL = '+1 (555) 123-4567';     // tel: format (with +)
+        const EMAIL_ADDRESS = 'info@gympowerhouse.example'; // replace with your email
+        
+        /* DOM references */
+        const serviceCards = Array.from(document.querySelectorAll('.service'));
+        const selectedListEl = document.getElementById('selected-list');
+        const totalPriceEl = document.getElementById('total-price');
+        const nameInput = document.getElementById('req-name');
+        const dateInput = document.getElementById('req-date');
+        const timeInput = document.getElementById('req-time');
+        const btnWA = document.getElementById('btn-wa');
+        const btnEmail = document.getElementById('btn-email');
+        const btnCall = document.getElementById('btn-call');
+        const btnCopy = document.getElementById('btn-copy');
+        const btnClear = document.getElementById('btn-clear');
+        const waText = document.getElementById('wa-text');
+        const waLoading = document.getElementById('wa-loading');
+
+        let selected = new Map();
+
+        /* Initialize date to today */
+        dateInput.value = new Date().toISOString().slice(0,10);
+
+        /* Preload WhatsApp link */
+        function preloadWhatsApp() {
+            // Create a hidden iframe to preload WhatsApp
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = `https://wa.me/${PHONE_WHATSAPP}`;
+            document.body.appendChild(iframe);
+            
+            // Remove after a short time
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+            }, 3000);
+        }
+
+        // Preload WhatsApp when the page loads
+        window.addEventListener('load', preloadWhatsApp);
+
+        /* Read More toggles (stop propagation so card doesn't toggle) */
+        document.querySelectorAll('.toggleReadMore').forEach(btn=>{
+            btn.addEventListener('click', (ev)=>{
+                ev.stopPropagation();
+                const svc = btn.closest('.service');
+                const content = svc.querySelector('.read-more');
+                if (!content) return;
+                const isOpen = content.style.display === 'block';
+                content.style.display = isOpen ? 'none' : 'block';
+                btn.textContent = isOpen ? 'Read More' : 'Read Less';
+            });
+        });
+
+        /* Service selection logic */
+        function renderSelected() {
+            selectedListEl.innerHTML = '';
+            let total = 0;
+            if (selected.size === 0) {
+                selectedListEl.textContent = 'No services selected.';
+                totalPriceEl.textContent = '';
+                return;
+            }
+            selected.forEach((price, name) => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between py-1';
+                row.innerHTML = `<div>${name}</div><div class="font-semibold">$${price}</div>`;
+                selectedListEl.appendChild(row);
+                total += Number(price);
+            });
+            totalPriceEl.textContent = 'Total: $' + total;
+        }
+
+        /* Toggle selection when card clicked (keyboard accessible too) */
+        serviceCards.forEach(card=>{
+            card.addEventListener('click', (e)=>{
+                if (e.target.closest('.toggleReadMore')) return; // ignore read-more clicks
+                const name = card.dataset.service;
+                const price = parseFloat(card.dataset.price || '0');
+                if (selected.has(name)) {
+                    selected.delete(name);
+                    // remove visual
+                    card.classList.remove('ring-anim');
+                    const badge = card.querySelector('.selected-badge');
+                    if (badge) badge.remove();
+                } else {
+                    selected.set(name, price);
+                    card.classList.add('ring-anim');
+                    if (!card.querySelector('.selected-badge')) {
+                        const b = document.createElement('div');
+                        b.className = 'selected-badge bg-blue-600 text-white text-xs px-2 py-1 rounded-full';
+                        b.textContent = 'Selected';
+                        card.appendChild(b);
+                    }
+                }
+                renderSelected();
+            });
+            // support keyboard: Enter toggles selection, Space toggles as well
+            card.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    card.click();
+                }
+            });
+        });
+
+        /* Build the message text used by WhatsApp and Email */
+        function buildMessage() {
+            if (selected.size === 0) return null;
+            const chosen = [];
+            let total = 0;
+            selected.forEach((price, name) => {
+                chosen.push(`${name} ($${price})`);
+                total += Number(price);
+            });
+            const name = (nameInput.value || '—').trim();
+            const date = (dateInput.value || '—').trim();
+            const time = (timeInput.value || '—').trim();
+
+            const message = `Hello Gym Power House,
+
+I'm interested in the following services:
+
+- ${chosen.join('\n- ')}
+
+Total: $${total}
+Name: ${name}
+Preferred Date: ${date}
+Preferred Time: ${time}
+
+Please provide more information about these programs. Thank you!`;
+
+            return message;
+        }
+
+        /* WhatsApp: open in new tab using wa.me (fast) */
+        btnWA.addEventListener('click', (ev) => {
+            const msg = buildMessage();
+            if (!msg) { alert('Please select at least one service first.'); return; }
+            
+            // Show loading state
+            waText.textContent = 'Preparing...';
+            waLoading.style.display = 'inline-block';
+            btnWA.disabled = true;
+            
+            // Use a small delay to show the loading state
+            setTimeout(() => {
+                // wa.me requires number without + or special characters
+                const url = `https://wa.me/${PHONE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+                
+                // Use a hidden anchor with target="_blank" for better performance
+                const anchor = document.createElement('a');
+                anchor.href = url;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                document.body.appendChild(anchor);
+                anchor.click();
+                document.body.removeChild(anchor);
+                
+                // Reset button state after a short delay
+                setTimeout(() => {
+                    waText.textContent = 'Inquire via WhatsApp';
+                    waLoading.style.display = 'none';
+                    btnWA.disabled = false;
+                }, 1500);
+            }, 500);
+        });
+
+        /* Email: open default mail client with subject/body */
+        btnEmail.addEventListener('click', (ev) => {
+            const msg = buildMessage();
+            if (!msg) { alert('Please select at least one service first.'); return; }
+            const subject = 'Membership Inquiry — Gym Power House';
+            // Use mailto (browser will open default mail app instantly)
+            const mailHref = `mailto:${encodeURIComponent(EMAIL_ADDRESS)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+            // Use location to open mail client (fast)
+            window.location.href = mailHref;
+        });
+
+        /* Call: set href dynamically (tel:) and let browser handle */
+        btnCall.addEventListener('click', (ev) => {
+            // set tel link
+            btnCall.href = `tel:${PHONE_TEL}`;
+            // allow default anchor behavior to proceed
+        });
+
+        /* Copy message to clipboard */
+        btnCopy.addEventListener('click', async () => {
+            const msg = buildMessage();
+            if (!msg) { alert('Nothing to copy — select services first.'); return; }
+            try {
+                await navigator.clipboard.writeText(msg);
+                alert('Message copied to clipboard');
+            } catch (err) {
+                // fallback: prompt with message
+                prompt('Copy this message:', msg);
+            }
+        });
+
+        /* Clear selection and inputs */
+        btnClear.addEventListener('click', () => {
+            selected.clear();
+            serviceCards.forEach(c => {
+                c.classList.remove('ring-anim');
+                const b = c.querySelector('.selected-badge'); if (b) b.remove();
+            });
+            nameInput.value = '';
+            dateInput.value = new Date().toISOString().slice(0,10);
+            timeInput.value = '';
+            renderSelected();
+        });
+
+        /* initial render */
+        renderSelected();
+    </script>
+</body>
+</html>
